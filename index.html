@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Image Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #6e8efb, #a777e3);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .input-section {
+            margin-bottom: 25px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #6e8efb;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        select, button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        select {
+            flex-grow: 1;
+            background: white;
+            border: 2px solid #ddd;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #6e8efb, #a777e3);
+            color: white;
+            font-weight: 600;
+            min-width: 150px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        #generate-btn {
+            background: linear-gradient(90deg, #6e8efb, #a777e3);
+        }
+        
+        #clear-btn {
+            background: linear-gradient(90deg, #ff7c7c, #ff5252);
+        }
+        
+        .output-section {
+            text-align: center;
+        }
+        
+        .image-container {
+            width: 100%;
+            min-height: 300px;
+            border: 3px dashed #ddd;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+        
+        #generated-image {
+            max-width: 100%;
+            max-height: 400px;
+            display: none;
+        }
+        
+        .placeholder-text {
+            color: #999;
+            font-size: 1.1rem;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #47c774, #2fb55c);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn.show {
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            select, button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text to Image Generator</h1>
+            <p class="subtitle">Transform your words into visual art</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <textarea id="text-input" placeholder="Describe the image you want to generate... Example: A serene landscape with mountains, a lake, and a sunset"></textarea>
+                <div class="controls">
+                    <select id="style-select">
+                        <option value="default">Default Style</option>
+                        <option value="abstract">Abstract</option>
+                        <option value="realistic">Realistic</option>
+                        <option value="cartoon">Cartoon</option>
+                        <option value="sketch">Sketch</option>
+                    </select>
+                    <button id="generate-btn">Generate Image</button>
+                    <button id="clear-btn">Clear</button>
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <div class="image-container">
+                    <img id="generated-image" alt="Generated image will appear here">
+                    <p class="placeholder-text">Your generated image will appear here</p>
+                </div>
+                <a href="#" id="download-link" class="download-btn" download="generated-image.png">Download Image</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Text to Image Generator &copy; 2023 | Created with HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInput = document.getElementById('text-input');
+            const styleSelect = document.getElementById('style-select');
+            const generateBtn = document.getElementById('generate-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const generatedImage = document.getElementById('generated-image');
+            const downloadLink = document.getElementById('download-link');
+            const placeholderText = document.querySelector('.placeholder-text');
+            
+            // Sample image URLs for demonstration (in a real app, these would come from an AI service)
+            const sampleImages = {
+                default: 'https://placeholder.pics/svg/600x300/DEDEDE/555555/Default%20Image',
+                abstract: 'https://placeholder.pics/svg/600x300/DEDEDE/555555/Abstract%20Art',
+                realistic: 'https://placeholder.pics/svg/600x300/DEDEDE/555555/Realistic%20Image',
+                cartoon: 'https://placeholder.pics/svg/600x300/DEDEDE/555555/Cartoon%20Style',
+                sketch: 'https://placeholder.pics/svg/600x300/DEDEDE/555555/Sketch%20Drawing'
+            };
+            
+            generateBtn.addEventListener('click', function() {
+                const text = textInput.value.trim();
+                const style = styleSelect.value;
+                
+                if (text === '') {
+                    alert('Please enter a description for the image');
+                    return;
+                }
+                
+                // Show loading state
+                generatedImage.style.display = 'none';
+                placeholderText.textContent = 'Generating your image...';
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // In a real application, this would call an AI image generation API
+                    // For this example, we'll use placeholder images based on the selected style
+                    generatedImage.src = sampleImages[style];
+                    generatedImage.alt = text;
+                    
+                    // Show the image and hide the placeholder text
+                    generatedImage.style.display = 'block';
+                    placeholderText.style.display = 'none';
+                    
+                    // Enable download button
+                    downloadLink.href = generatedImage.src;
+                    downloadLink.classList.add('show');
+                    downloadLink.download = `generated-image-${style}.png`;
+                }, 1500);
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                textInput.value = '';
+                generatedImage.style.display = 'none';
+                placeholderText.style.display = 'block';
+                placeholderText.textContent = 'Your generated image will appear here';
+                downloadLink.classList.remove('show');
+            });
+            
+            // Handle Enter key in the textarea
+            textInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    generateBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
